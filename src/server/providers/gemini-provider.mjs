@@ -128,8 +128,15 @@ export class GeminiProvider extends AIProvider {
 
     let lastErr = null;
     for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
-      const timeoutSignal = AbortSignal.timeout(this.timeoutMs);
-      const combinedSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
+      const timeoutController = new AbortController();
+      const timeoutTimer = setTimeout(() => {
+        const timeoutErr = new Error('Gemini request timed out. Please try again.');
+        timeoutErr.name = 'TimeoutError';
+        timeoutController.abort(timeoutErr);
+      }, this.timeoutMs);
+      const combinedSignal = signal
+        ? AbortSignal.any([signal, timeoutController.signal])
+        : timeoutController.signal;
 
       try {
         const res = await this.fetch(GEMINI_INTERACTIONS_ENDPOINT, {
@@ -191,6 +198,8 @@ export class GeminiProvider extends AIProvider {
           continue;
         }
         throw lastErr;
+      } finally {
+        clearTimeout(timeoutTimer);
       }
     }
     throw (
