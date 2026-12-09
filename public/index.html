@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102b22" />
+    <title>Planorama — Big ideas. Brilliantly planned.</title>
+    <meta
+      name="description"
+      content="Planorama is a conversational AI event planning studio that brings together three specialized agents to transform event ideas into practical schedules, smart budgets, and actionable checklists."
+    />
+    <meta property="og:title" content="Planorama — Big ideas. Brilliantly planned." />
+    <meta
+      property="og:description"
+      content="Three AI agents. One reviewed event playbook. Voice & text intake, self-correcting agents, deterministic validation, and A4 Event Playbook PDF."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/og-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/assets/og-preview.png" />
+    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="nav-inner">
+        <a class="brand-link" href="#top" aria-label="Planorama home">
+          <img class="brand-logo" src="/assets/logo.svg" alt="planorama." width="226" height="48" />
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#showcase">Features</a></li>
+            <li><a href="#workspace">My Events</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+          </ul>
+          <div class="nav-actions">
+            <button type="button" id="open-settings-btn" class="btn btn-secondary btn-sm">
+              AI Settings
+            </button>
+            <a class="btn btn-primary btn-sm" href="#workspace">Plan my event</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <!-- Hero -->
+      <section class="hero-section" aria-labelledby="hero-heading">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Three minds. One master plan.</span>
+            <h1 id="hero-heading" class="hero-title">
+              Your event.<br />
+              Three AI minds.<br />
+              <em>One brilliant plan.</em>
+            </h1>
+            <p>
+              Big ideas. Brilliantly planned. Planorama turns your event brief into an itemized INR
+              budget, conflict-free schedule, and phased action checklist — drafted and challenged
+              by three collaborating AI agents with deterministic validation.
+            </p>
+            <div class="hero-cta-row">
+              <a class="btn btn-primary" href="#workspace">Plan my event</a>
+              <button type="button" id="hero-demo-btn" class="btn btn-secondary">
+                Explore a demo (150-guest Hackathon)
+              </button>
+            </div>
+            <ul class="hero-trust-list">
+              <li>No sign-up required</li>
+              <li>Voice &amp; text intake</li>
+              <li>Deterministic math &amp; conflict checks</li>
+              <li>Saved locally in this browser</li>
+            </ul>
+          </div>
+
+          <aside class="preview-panel" aria-labelledby="hero-preview-title">
+            <div class="preview-header">
+              <span id="hero-preview-title" class="preview-title">
+                Multi-Agent Audit Preview · College Hackathon (150 guests, ₹80,000)
+              </span>
+              <button type="button" id="hero-loop-toggle" class="btn btn-ghost btn-sm">
+                Pause cycle
+              </button>
+            </div>
+            <div id="hero-loop-steps" class="loop-timeline" aria-live="off">
+              <div class="loop-step is-active" data-preview-step="0">
+                <span class="agent-badge badge-mastermind" aria-hidden="true">M</span>
+                <div>
+                  <strong>Mastermind · Decompose Brief</strong>
+                  <p>Sets ₹8,000 contingency floor, category caps, and 08:30–18:15 run window.</p>
+                </div>
+                <span class="status-chip chip-info">Blueprint</span>
+              </div>
+              <div class="loop-step" data-preview-step="1">
+                <span class="agent-badge badge-workhorse" aria-hidden="true">W</span>
+                <div>
+                  <strong>Workhorse · Draft #1</strong>
+                  <p>Generates 6 budget lines, 8 schedule blocks, and phased task owners.</p>
+                </div>
+                <span class="status-chip chip-warn">Overrun +₹9,600</span>
+              </div>
+              <div class="loop-step" data-preview-step="2">
+                <span class="agent-badge badge-advocate" aria-hidden="true">DA</span>
+                <div>
+                  <strong>Devil's Advocate · Audit &amp; Reject</strong>
+                  <p>
+                    Blocks draft: venue overrun, 09:00–09:30 schedule overlap, missing safety task.
+                  </p>
+                </div>
+                <span class="status-chip chip-danger">Revision Requested</span>
+              </div>
+              <div class="loop-step" data-preview-step="3">
+                <span class="agent-badge badge-workhorse" aria-hidden="true">W</span>
+                <div>
+                  <strong>Workhorse · Draft #2 &amp; Revalidation</strong>
+                  <p>Scales line items to ₹80,000, clears overlap, adds safety walkthrough.</p>
+                </div>
+                <span class="status-chip chip-ok">Verified</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Problem & Solution -->
+      <section id="problems" class="section-block" aria-labelledby="problems-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Why Planorama</span>
+            <h2 id="problems-heading">Solve manual planning blind spots before event day.</h2>
+            <p class="section-lead">
+              Single-prompt chatbots often invent numbers that do not add up. Planorama pairs
+              specialized AI agents with deterministic arithmetic and schedule checks.
+            </p>
+          </div>
+          <div class="card-grid-3">
+            <article class="info-card">
+              <h3>Budget overruns caught early</h3>
+              <p>
+                Every line item tracks quantity, unit cost, and total in integer minor units,
+                enforcing budget ceilings and flagging missing contingency reserves.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>Zero scheduling conflicts</h3>
+              <p>
+                Chronological validation checks every activity boundary in 24-hour time, catching
+                overlaps, inverted ranges, and missing setup or teardown windows.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>No forgotten responsibilities</h3>
+              <p>
+                Tasks are organized across Before, Event Day, and After phases with owners,
+                deadlines, priority tiers, and acyclic dependency validation.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>Fewer last-minute surprises</h3>
+              <p>
+                Devil's Advocate audits capacity, staffing, safety, and accessibility gaps while
+                surfacing unconfirmed supplier assumptions explicitly.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>Guided intake, less friction</h3>
+              <p>
+                Speak or type naturally — Planorama parses Indian currency expressions, flags
+                ambiguous dates, and asks only for missing details.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>Ready-to-share Playbook PDF</h3>
+              <p>
+                Export a multi-page A4 Event Playbook generated independently on the server with
+                itemized tables, owners, risks, and actual review status.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="section-block" aria-labelledby="how-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Workflow</span>
+            <h2 id="how-heading">From rough idea to audited playbook in four clear steps.</h2>
+          </div>
+          <div class="card-grid-4">
+            <article class="info-card">
+              <span class="step-num">01 / DESCRIBE</span>
+              <h3>Describe your event</h3>
+              <p>
+                Speak with your microphone, type a natural brief, or enter values directly in the
+                structured form.
+              </p>
+            </article>
+            <article class="info-card">
+              <span class="step-num">02 / CLARIFY</span>
+              <h3>Resolve gaps &amp; confirm</h3>
+              <p>
+                Missing, ambiguous, or invalid details trigger targeted follow-up questions until
+                all four required inputs are confirmed.
+              </p>
+            </article>
+            <article class="info-card">
+              <span class="step-num">03 / COLLABORATE</span>
+              <h3>Watch agents collaborate</h3>
+              <p>
+                Mastermind decomposes, Workhorse drafts, deterministic rules validate, and Devil's
+                Advocate requests fixes up to a bounded limit.
+              </p>
+            </article>
+            <article class="info-card">
+              <span class="step-num">04 / EXECUTE</span>
+              <h3>Customize &amp; export PDF</h3>
+              <p>
+                Edit budgets, schedules, or checklists with instant revalidation, save locally, or
+                download your Event Playbook PDF.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meet the Agents -->
+      <section id="agents" class="section-block" aria-labelledby="agents-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Multi-Agent Architecture</span>
+            <h2 id="agents-heading">Three distinct roles. One bounded revision loop.</h2>
+            <p class="section-lead">
+              In Gemini AI mode, each agent runs as an independent structured interaction with its
+              own schema and prompt — never a single prompt pretending to be three personas.
+            </p>
+          </div>
+
+          <div class="card-grid-3">
+            <article class="info-card">
+              <span class="agent-badge badge-mastermind" aria-hidden="true">01</span>
+              <h3>Mastermind</h3>
+              <p>
+                Breaks confirmed requirements into ordered planning steps, category budget targets,
+                same-day schedule bounds, and objective acceptance criteria.
+              </p>
+              <dl class="agent-card-meta">
+                <dt>Inputs</dt>
+                <dd>Confirmed event brief, priorities, dietary &amp; accessibility needs.</dd>
+                <dt>Outputs</dt>
+                <dd>Structured blueprint, category ceilings, and acceptance rubric.</dd>
+              </dl>
+            </article>
+
+            <article class="info-card">
+              <span class="agent-badge badge-workhorse" aria-hidden="true">02</span>
+              <h3>Workhorse</h3>
+              <p>
+                Executes Mastermind's blueprint into a tailored budget, chronological run-of-show,
+                phased checklist, and explicit assumptions — then revises when rejected.
+              </p>
+              <dl class="agent-card-meta">
+                <dt>Inputs</dt>
+                <dd>Blueprint, confirmed brief, and prior round revision requests.</dd>
+                <dt>Outputs</dt>
+                <dd>Itemized INR budget, schedule blocks, phased tasks, and risk register.</dd>
+              </dl>
+            </article>
+
+            <article class="info-card">
+              <span class="agent-badge badge-advocate" aria-hidden="true">03</span>
+              <h3>Devil's Advocate</h3>
+              <p>
+                Audits Workhorse's draft alongside deterministic checks to detect overspending,
+                overlaps, capacity risks, and missing safety or accessibility steps.
+              </p>
+              <dl class="agent-card-meta">
+                <dt>Inputs</dt>
+                <dd>Draft plan, acceptance criteria, and deterministic validator findings.</dd>
+                <dt>Outputs</dt>
+                <dd>Severity-ranked findings, evidence, fixes, and block/approve decision.</dd>
+              </dl>
+            </article>
+          </div>
+
+          <div class="revision-diagram">
+            <div class="revision-diagram-head">
+              <strong>Bounded Revision Loop (Default max 3 iterations, early stop on pass)</strong>
+              <span class="status-chip chip-info" id="revision-loop-caption">
+                Step 1–5 · Rejections route back to Workhorse
+              </span>
+            </div>
+            <div class="revision-flow" id="revision-flow">
+              <div class="flow-node is-current" data-flow="0">1. Confirmed Brief</div>
+              <div class="flow-node" data-flow="1">2. Mastermind Blueprint</div>
+              <div class="flow-node" data-flow="2">3. Workhorse Draft / Revise</div>
+              <div class="flow-node" data-flow="3">4. Deterministic + Devil's Advocate</div>
+              <div class="flow-node" data-flow="4">5. Approved or Unresolved Surfaced</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Product Showcase -->
+      <section id="showcase" class="section-block" aria-labelledby="showcase-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Capabilities</span>
+            <h2 id="showcase-heading">Explore what every generated plan includes.</h2>
+          </div>
+          <div class="showcase-shell">
+            <div
+              id="showcase-tablist"
+              class="tablist"
+              role="tablist"
+              aria-label="Product showcase views"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="sc-tab-collab"
+                data-tab="collab"
+                aria-selected="true"
+                tabindex="0"
+              >
+                Agent Collaboration
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="sc-tab-budget"
+                data-tab="budget"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Budget Split
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="sc-tab-timeline"
+                data-tab="timeline"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Event Timeline
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="sc-tab-checklist"
+                data-tab="checklist"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Action Checklist
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="sc-tab-risks"
+                data-tab="risks"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Risk Audit
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="sc-tab-pdf"
+                data-tab="pdf"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Playbook PDF
+              </button>
+            </div>
+            <div
+              id="showcase-panel"
+              role="tabpanel"
+              aria-labelledby="sc-tab-collab"
+              tabindex="0"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Application Workspace -->
+      <section
+        id="workspace"
+        class="section-block studio-section"
+        aria-labelledby="workspace-heading"
+      >
+        <div class="container">
+          <div class="studio-top">
+            <div>
+              <span class="eyebrow">Planning Studio</span>
+              <h2 id="workspace-heading">Build and audit your event plan.</h2>
+            </div>
+            <div class="brief-actions">
+              <button type="button" id="load-demo-btn" class="btn btn-secondary">
+                Load Hackathon Demo (150 guests · ₹80,000)
+              </button>
+              <button type="button" id="new-event-btn" class="btn btn-primary">+ New event</button>
+            </div>
+          </div>
+
+          <div class="studio-grid">
+            <!-- Sidebar: My Events -->
+            <aside class="panel-card" aria-labelledby="library-heading">
+              <div class="library-head">
+                <h3 id="library-heading">My Events</h3>
+                <span id="library-count" class="status-chip chip-muted">1</span>
+              </div>
+
+              <div class="library-controls">
+                <search>
+                  <label for="library-search" class="visually-hidden">Search saved events</label>
+                  <input
+                    id="library-search"
+                    type="search"
+                    placeholder="Search events by name or date..."
+                    autocomplete="off"
+                  />
+                </search>
+                <div>
+                  <label for="library-filter" class="visually-hidden">Filter saved events</label>
+                  <select id="library-filter">
+                    <option value="all">All events</option>
+                    <option value="planned">With generated plan</option>
+                    <option value="draft">Intake drafts only</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="library-list" class="library-list" aria-label="Saved event list"></div>
+
+              <div class="library-io">
+                <button type="button" id="export-json-btn" class="btn btn-secondary btn-sm">
+                  Export JSON
+                </button>
+                <button type="button" id="import-json-btn" class="btn btn-secondary btn-sm">
+                  Import JSON
+                </button>
+                <input
+                  id="import-json-input"
+                  type="file"
+                  accept="application/json,.json"
+                  class="visually-hidden"
+                  aria-label="Import events JSON file"
+                />
+              </div>
+
+              <p class="storage-note">
+                Saved locally in this browser only. Not synced to a cloud server — export JSON for
+                portable backups.
+              </p>
+            </aside>
+
+            <!-- Main Panel: Intake + Generated Workspace -->
+            <div class="panel-card">
+              <div class="studio-status-bar">
+                <div class="voice-controls">
+                  <span id="mode-badge" class="status-chip chip-info">Demo Simulation</span>
+                  <span id="model-badge" class="status-chip chip-muted">deterministic-demo-v3</span>
+                </div>
+                <span id="save-status" class="field-hint" role="status">Saved on this browser</span>
+              </div>
+
+              <div id="studio-error" class="alert-banner" role="alert" hidden>
+                <p id="studio-error-text"></p>
+                <div id="studio-error-actions" class="alert-banner-actions"></div>
+              </div>
+
+              <!-- Intake & Event Brief -->
+              <section aria-labelledby="intake-heading">
+                <h3 id="intake-heading">1. Event Intake &amp; Brief Verification</h3>
+                <p class="field-hint">
+                  Use voice, natural-language chat, or manual fields below. All four required fields
+                  must be valid and confirmed before agents run.
+                </p>
+
+                <div
+                  id="chat-log"
+                  class="chat-log"
+                  role="log"
+                  aria-live="polite"
+                  aria-label="Intake conversation"
+                  tabindex="0"
+                ></div>
+
+                <form id="intake-form" class="chat-compose" novalidate>
+                  <label for="intake-reply" class="visually-hidden"
+                    >Describe your event or answer the assistant</label
+                  >
+                  <textarea
+                    id="intake-reply"
+                    name="reply"
+                    rows="2"
+                    placeholder="Example: I want to organize a college hackathon for 150 students on 2027-02-20 with a budget of eighty thousand rupees."
+                  ></textarea>
+                  <button
+                    type="button"
+                    id="mic-btn"
+                    class="btn btn-secondary mic-btn"
+                    aria-pressed="false"
+                  >
+                    Mic: Start
+                  </button>
+                  <button type="submit" id="intake-send-btn" class="btn btn-primary">Send</button>
+                </form>
+
+                <div class="voice-bar">
+                  <span id="voice-status" role="status">
+                    Voice uses your browser's speech recognition service (audio is not stored by
+                    Planorama).
+                  </span>
+                  <div class="voice-controls">
+                    <label for="voice-lang" class="visually-hidden">Speech language</label>
+                    <select id="voice-lang" aria-label="Speech recognition language">
+                      <option value="en-IN">English (India)</option>
+                      <option value="en-US">English (US)</option>
+                      <option value="hi-IN">Hindi (Speech input)</option>
+                    </select>
+                    <button
+                      type="button"
+                      id="tts-toggle-btn"
+                      class="btn btn-ghost btn-sm"
+                      aria-pressed="false"
+                    >
+                      Voice readback: Off
+                    </button>
+                  </div>
+                </div>
+
+                <div class="brief-progress">
+                  <div class="studio-status-bar">
+                    <span id="progress-text">0 of 4 required fields valid</span>
+                    <span id="brief-ready-badge" class="status-chip chip-warn">Unconfirmed</span>
+                  </div>
+                  <progress
+                    id="progress-bar"
+                    max="4"
+                    value="0"
+                    aria-labelledby="progress-text"
+                  ></progress>
+                </div>
+
+                <div class="brief-grid">
+                  <div class="field-group">
+                    <label for="field-type">
+                      <span>Event type <span aria-hidden="true">*</span></span>
+                      <span id="state-type" class="status-chip chip-muted">Missing</span>
+                    </label>
+                    <input
+                      id="field-type"
+                      name="type"
+                      required
+                      maxlength="120"
+                      placeholder="e.g. College hackathon"
+                      data-error="err-type"
+                    />
+                    <span id="err-type" class="field-error" hidden></span>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="field-date">
+                      <span>Event date <span aria-hidden="true">*</span></span>
+                      <span id="state-date" class="status-chip chip-muted">Missing</span>
+                    </label>
+                    <input id="field-date" name="date" type="date" required data-error="err-date" />
+                    <span id="err-date" class="field-error" hidden></span>
+                    <div id="candidates-date" class="candidate-row" hidden></div>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="field-budget">
+                      <span>Total budget (INR) <span aria-hidden="true">*</span></span>
+                      <span id="state-budget" class="status-chip chip-muted">Missing</span>
+                    </label>
+                    <input
+                      id="field-budget"
+                      name="budget"
+                      type="number"
+                      min="100"
+                      max="1000000000"
+                      step="1"
+                      required
+                      placeholder="e.g. 80000"
+                      data-error="err-budget"
+                    />
+                    <span id="err-budget" class="field-error" hidden></span>
+                    <div id="candidates-budget" class="candidate-row" hidden></div>
+                  </div>
+
+                  <div class="field-group">
+                    <label for="field-guests">
+                      <span>Guest count <span aria-hidden="true">*</span></span>
+                      <span id="state-guests" class="status-chip chip-muted">Missing</span>
+                    </label>
+                    <input
+                      id="field-guests"
+                      name="guests"
+                      type="number"
+                      min="1"
+                      max="100000"
+                      step="1"
+                      required
+                      placeholder="e.g. 150"
+                      data-error="err-guests"
+                    />
+                    <span id="err-guests" class="field-error" hidden></span>
+                    <div id="candidates-guests" class="candidate-row" hidden></div>
+                  </div>
+                </div>
+
+                <details class="optional-details">
+                  <summary>
+                    Optional event context (name, location, duration, dietary, accessibility,
+                    equipment)
+                  </summary>
+                  <div class="brief-grid mt-2">
+                    <div class="field-group">
+                      <label for="field-name">Event name</label>
+                      <input id="field-name" maxlength="120" placeholder="e.g. SyntaxHack 2027" />
+                    </div>
+                    <div class="field-group">
+                      <label for="field-location">Location / City</label>
+                      <input
+                        id="field-location"
+                        maxlength="120"
+                        placeholder="e.g. Bengaluru Campus Auditorium"
+                      />
+                    </div>
+                    <div class="field-group">
+                      <label for="field-duration">Duration (hours)</label>
+                      <input
+                        id="field-duration"
+                        type="number"
+                        min="1"
+                        max="240"
+                        step="0.5"
+                        placeholder="e.g. 8"
+                      />
+                    </div>
+                    <div class="field-group">
+                      <label for="field-venue">Venue preference</label>
+                      <input
+                        id="field-venue"
+                        maxlength="120"
+                        placeholder="e.g. Indoor auditorium + breakout rooms"
+                      />
+                    </div>
+                    <div class="field-group">
+                      <label for="field-audience">Audience type</label>
+                      <input
+                        id="field-audience"
+                        maxlength="120"
+                        placeholder="e.g. Undergraduate engineering students"
+                      />
+                    </div>
+                    <div class="field-group">
+                      <label for="field-dietary">Dietary requirements</label>
+                      <input
+                        id="field-dietary"
+                        maxlength="240"
+                        placeholder="e.g. Vegetarian & vegan meals, nut-free"
+                      />
+                    </div>
+                    <div class="field-group">
+                      <label for="field-accessibility">Accessibility requirements</label>
+                      <input
+                        id="field-accessibility"
+                        maxlength="240"
+                        placeholder="e.g. Step-free ramp, accessible restrooms"
+                      />
+                    </div>
+                    <div class="field-group">
+                      <label for="field-equipment">Equipment requirements</label>
+                      <input
+                        id="field-equipment"
+                        maxlength="240"
+                        placeholder="e.g. High-density Wi-Fi, projector, 2 wireless mics"
+                      />
+                    </div>
+                    <div class="field-group col-span-full">
+                      <label for="field-priorities">Priorities (comma-separated)</label>
+                      <input
+                        id="field-priorities"
+                        maxlength="240"
+                        placeholder="e.g. Reliable power & Wi-Fi, inclusive catering"
+                      />
+                    </div>
+                    <div class="field-group col-span-full">
+                      <label for="field-notes">Special instructions &amp; notes</label>
+                      <textarea
+                        id="field-notes"
+                        rows="2"
+                        maxlength="1500"
+                        placeholder="Any vendor notes, constraints, or theme preferences..."
+                      ></textarea>
+                    </div>
+                  </div>
+                </details>
+
+                <div class="brief-confirm-bar">
+                  <div>
+                    <strong id="brief-guidance-text"
+                      >Complete all four required fields, then confirm your brief.</strong
+                    >
+                  </div>
+                  <div class="brief-actions">
+                    <button type="button" id="confirm-brief-btn" class="btn btn-secondary">
+                      Confirm brief
+                    </button>
+                    <button type="button" id="generate-plan-btn" class="btn btn-primary" disabled>
+                      Run 3-Agent Planners
+                    </button>
+                    <button type="button" id="cancel-run-btn" class="btn btn-danger" hidden>
+                      Cancel run
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Generated Event Workspace -->
+              <section
+                id="plan-workspace"
+                class="workspace-area"
+                aria-labelledby="ws-heading"
+                hidden
+              >
+                <div class="studio-status-bar">
+                  <div>
+                    <h3 id="ws-heading">2. Event Workspace</h3>
+                    <p id="ws-meta" class="field-hint"></p>
+                  </div>
+                  <div class="brief-actions">
+                    <button type="button" id="rerun-agents-btn" class="btn btn-secondary btn-sm">
+                      Re-run AI Audit
+                    </button>
+                    <button type="button" id="download-pdf-btn" class="btn btn-primary btn-sm">
+                      Download Playbook PDF
+                    </button>
+                  </div>
+                </div>
+
+                <div
+                  id="ws-tablist"
+                  class="tablist"
+                  role="tablist"
+                  aria-label="Event plan sections"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    id="ws-tab-overview"
+                    data-tab="overview"
+                    aria-selected="true"
+                    tabindex="0"
+                  >
+                    Overview
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="ws-tab-agents"
+                    data-tab="agents"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    Agent Activity
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="ws-tab-budget"
+                    data-tab="budget"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    Budget
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="ws-tab-schedule"
+                    data-tab="schedule"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    Schedule
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="ws-tab-checklist"
+                    data-tab="checklist"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    Checklist
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="ws-tab-risks"
+                    data-tab="risks"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    Risk &amp; Review
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="ws-tab-refine"
+                    data-tab="refine"
+                    aria-selected="false"
+                    tabindex="-1"
+                  >
+                    AI Refinement
+                  </button>
+                </div>
+
+                <div
+                  id="ws-panel"
+                  role="tabpanel"
+                  aria-labelledby="ws-tab-overview"
+                  tabindex="0"
+                ></div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy & Trust -->
+      <section id="privacy" class="section-block" aria-labelledby="privacy-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Transparency</span>
+            <h2 id="privacy-heading">Privacy, data boundaries, and honest AI disclaimers.</h2>
+          </div>
+          <div class="card-grid-2">
+            <article class="info-card">
+              <h3>Your browser &amp; API keys</h3>
+              <ul>
+                <li>No account or sign-up is required.</li>
+                <li>
+                  Saved plans live in your current browser's <code>localStorage</code> and are not
+                  backed up to the cloud.
+                </li>
+                <li>
+                  You can export a portable JSON backup or delete any saved event at any time.
+                </li>
+                <li>
+                  BYOK Gemini keys remain in page memory only — never stored in
+                  <code>localStorage</code>, saved events, logs, or PDFs.
+                </li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <h3>AI &amp; speech processing</h3>
+              <ul>
+                <li>
+                  Demo simulation runs locally on the server without calling external AI providers.
+                </li>
+                <li>
+                  Gemini mode requires your API key (unless a deployment key is configured) and
+                  sends your event brief to Google Gemini via the server with
+                  <code>store: false</code>.
+                </li>
+                <li>
+                  Browser voice input relies on your browser's speech service and may process audio
+                  remotely; raw microphone audio is never saved by Planorama.
+                </li>
+                <li>
+                  All vendor estimates, venue capacity, permits, and safety steps require human
+                  confirmation before committing funds.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <img class="brand-logo" src="/assets/logo.svg" alt="planorama." width="188" height="40" />
+          <p class="field-hint mt-1">
+            Big ideas. Brilliantly planned. Built for PromptWars × Syntax Squad.
+          </p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#agents">Multi-Agent Design</a></li>
+          <li><a href="#workspace">Planning Studio</a></li>
+          <li><a href="#privacy">Privacy &amp; Security</a></li>
+          <li><a href="/api/health">Health Status JSON</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <!-- AI Settings Modal -->
+    <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-dialog-title">
+      <form method="dialog">
+        <div class="dialog-header">
+          <div class="flex-wrap-gap">
+            <img src="/assets/brand-mark.svg" alt="" width="24" height="24" aria-hidden="true" />
+            <h1 id="settings-dialog-title" class="dialog-title-lg">AI &amp; Engine Settings</h1>
+          </div>
+          <button
+            type="submit"
+            value="close"
+            class="btn btn-ghost btn-sm"
+            aria-label="Close AI settings"
+          >
+            Close
+          </button>
+        </div>
+
+        <p class="field-hint">
+          Choose deterministic Demo Simulation (no key required) or real Google Gemini multi-agent
+          execution. API keys remain in this tab's transient memory only.
+        </p>
+
+        <div class="field-group mt-3">
+          <label for="setting-mode">Execution mode</label>
+          <select id="setting-mode">
+            <option value="demo">Demo Simulation (No API key)</option>
+            <option value="gemini">Google Gemini AI (BYOK / Server key)</option>
+          </select>
+        </div>
+
+        <div class="field-group mt-3">
+          <label for="setting-key">Gemini API key</label>
+          <div class="input-with-toggle">
+            <input
+              id="setting-key"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Paste your Gemini API key (memory only)"
+              autofocus
+            />
+            <button
+              type="button"
+              id="toggle-key-visibility"
+              class="btn btn-secondary btn-sm"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+            <button type="button" id="clear-key-btn" class="btn btn-ghost btn-sm">Clear</button>
+          </div>
+          <span id="server-key-note" class="field-hint"></span>
+        </div>
+
+        <div class="field-group mt-3">
+          <label for="setting-model">Gemini model</label>
+          <select id="setting-model">
+            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen (Recommended)</option>
+            <option value="gemini-4-argon">Gemini 4 Argon</option>
+            <option value="gemini-4-neon">Gemini 4 Neon</option>
+            <option value="gemini-4-carbon">Gemini 4 Carbon</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+          </select>
+        </div>
+
+        <div class="field-group mt-3">
+          <label for="setting-iterations">Max revision rounds (1–5)</label>
+          <input id="setting-iterations" type="number" min="1" max="5" step="1" value="3" />
+        </div>
+
+        <div class="flex-wrap-gap mt-3">
+          <button type="button" id="test-connection-btn" class="btn btn-secondary btn-sm">
+            Test Gemini connection
+          </button>
+          <span id="connection-status" class="field-hint" role="status"></span>
+        </div>
+
+        <div class="dialog-actions">
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">
+            Get a Gemini API key
+          </a>
+          <button type="submit" value="save" class="btn btn-primary">Done</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Reusable Confirmation / Rename Modal -->
+    <dialog id="action-dialog" closedby="closerequest" aria-labelledby="action-dialog-title">
+      <form method="dialog" id="action-dialog-form">
+        <div class="dialog-header">
+          <h1 id="action-dialog-title" class="dialog-title-md">Confirm action</h1>
+          <button type="submit" value="cancel" class="btn btn-ghost btn-sm" aria-label="Cancel">
+            Close
+          </button>
+        </div>
+        <p id="action-dialog-message" class="field-hint"></p>
+        <div id="action-dialog-input-wrap" class="field-group mt-2" hidden>
+          <label for="action-dialog-input" id="action-dialog-input-label">Name</label>
+          <input id="action-dialog-input" maxlength="120" />
+        </div>
+        <div class="dialog-actions">
+          <button type="submit" value="cancel" class="btn btn-secondary" autofocus>Cancel</button>
+          <button type="submit" value="confirm" id="action-dialog-confirm" class="btn btn-primary">
+            Confirm
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/client/main.js"></script>
+  </body>
+</html>

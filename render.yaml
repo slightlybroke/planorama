@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: planorama
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci --omit=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: GEMINI_MODEL
+        value: gemini-4-hydrogen
+      - key: MAX_AGENT_ITERATIONS
+        value: '3'
+      - key: TRUST_PROXY
+        value: 'true'
+      - key: GEMINI_API_KEY
+        sync: false

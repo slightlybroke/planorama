@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light;
+
+  /* Core Brand Palette */
+  --brand-forest: #102b22;
+  --brand-teal: #0f5c54;
+  --brand-sage: #a7c59b;
+  --brand-amber: #e2b776;
+  --brand-jade: #6d9e86;
+  --brand-ivory: #f4f3ee;
+  --brand-ink: #131b26;
+
+  /* Surface & Neutrals */
+  --bg-canvas: var(--brand-ivory);
+  --bg-surface: #ffffff;
+  --bg-subtle: #eceee8;
+  --bg-elevated: #ffffff;
+  --border-subtle: #d5dad2;
+  --border-strong: #87918c;
+
+  /* Typography */
+  --ink-primary: var(--brand-ink);
+  --ink-secondary: #344050;
+  --ink-muted: #505d6d;
+  --ink-inverse: #ffffff;
+
+  /* Brand & Semantic Accents (WCAG AA/AAA contrast on light surfaces) */
+  --accent-primary: var(--brand-teal);
+  --accent-primary-hover: #0a453f;
+  --accent-primary-soft: #e5f2ef;
+
+  /* Agent Role Tokens (Sage = Mastermind, Amber = Workhorse, Jade = Devil's Advocate) */
+  --agent-mastermind: #234721;
+  --agent-mastermind-soft: #eef5eb;
+  --agent-mastermind-border: var(--brand-sage);
+  --agent-workhorse: #7a4305;
+  --agent-workhorse-soft: #fcf3e3;
+  --agent-workhorse-border: var(--brand-amber);
+  --agent-advocate: #124c3b;
+  --agent-advocate-soft: #e8f3ee;
+  --agent-advocate-border: var(--brand-jade);
+
+  --status-ok: #135837;
+  --status-ok-bg: #e7f5ed;
+  --status-warn: #884008;
+  --status-warn-bg: #fdf1e3;
+  --status-danger: #991b1b;
+  --status-danger-bg: #fcebeb;
+  --status-info: #16484b;
+  --status-info-bg: #e6f3f2;
+
+  /* Spacing & Layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --max-width: 78rem;
+
+  /* Radii & Elevations */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.125rem;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(16, 43, 34, 0.06);
+  --shadow-md: 0 8px 24px rgba(16, 43, 34, 0.08);
+  --shadow-lg: 0 18px 42px rgba(16, 43, 34, 0.16);
+
+  /* Typography Scale */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', monospace;
+
+  /* Focus Ring */
+  --focus-ring: var(--brand-teal);
+}
