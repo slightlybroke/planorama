@@ -14,7 +14,7 @@
   <a href="#agent-revision-workflow"><img src="https://img.shields.io/badge/Orchestration-3--Agent%20Loop-234721?style=flat-square" alt="Three-Agent Loop" /></a>
   <a href="#gemini-byok-and-demo-mode"><img src="https://img.shields.io/badge/Auth-Zero%20Login%20%C2%B7%20BYOK-124c3b?style=flat-square" alt="Zero Login and BYOK" /></a>
   <a href="package.json"><img src="https://img.shields.io/badge/Runtime%20Deps-0%20Packages-102b22?style=flat-square" alt="Zero Runtime Dependencies" /></a>
-  <a href="render.yaml"><img src="https://img.shields.io/badge/Hosting-Render-0f5c54?style=flat-square&logo=render&logoColor=white" alt="Render Hosting" /></a>
+  <a href="https://try-planorama.onrender.com/"><img src="https://img.shields.io/badge/Live%20App-try--planorama.onrender.com-0f5c54?style=flat-square&logo=render&logoColor=white" alt="Live Demo on Render" /></a>
 </p>
 
 <p align="center">
@@ -22,6 +22,7 @@
 </p>
 
 <p align="center">
+  <a href="https://try-planorama.onrender.com/"><strong>Live App</strong></a> ·
   <a href="#how-it-works">How It Works</a> ·
   <a href="#meet-the-agents">Agents</a> ·
   <a href="#agent-revision-workflow">Revision Loop</a> ·
@@ -146,11 +147,11 @@ By default, the orchestrator runs up to **3 draft-and-review rounds** (configura
 
 In [`shared/demo-engine.mjs`](shared/demo-engine.mjs) and [`plan-schema-and-demo.test.mjs`](tests/unit/plan-schema-and-demo.test.mjs), Round 1 intentionally seeds realistic planning mistakes so evaluators can inspect rejection and recovery live without an API key:
 
-| Dimension         | Round 1 Draft (Rejected)                                            | Deterministic + Devil's Advocate Audit                                  | Round 2 Revision (Approved)                                                                |
-| ----------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Dimension         | Round 1 Draft (Rejected)                                            | Deterministic + Devil's Advocate Audit                                  | Round 2 Revision (Approved)                                                                  |
+| ----------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | **Budget Total**  | `INR 89,600` (`Venue & Facilities` inflated `+12%` to `INR 25,600`) | **Blocking Error:** Overruns `INR 80,000` ceiling by `INR 9,600`        | Trims Venue to `INR 16,000`; exact `INR 80,000` total with `INR 8,100` (`10.1%`) contingency |
-| **Schedule Slot** | Setup `08:30–09:30` vs. Check-in `09:00–10:30`                      | **Blocking Error:** 30-minute activity overlap detected                 | Shifts Check-in to `09:30–10:30` (zero overlaps)                                           |
-| **Safety Task**   | `c-4` pre-doors safety walkthrough omitted                          | **Blocking Audit:** Large event missing fire exit & accessibility check | Adds `c-4` (`Safety Lead`, `event_day`) walkthrough                                        |
+| **Schedule Slot** | Setup `08:30–09:30` vs. Check-in `09:00–10:30`                      | **Blocking Error:** 30-minute activity overlap detected                 | Shifts Check-in to `09:30–10:30` (zero overlaps)                                             |
+| **Safety Task**   | `c-4` pre-doors safety walkthrough omitted                          | **Blocking Audit:** Large event missing fire exit & accessibility check | Adds `c-4` (`Safety Lead`, `event_day`) walkthrough                                          |
 | **Review State**  | `approved: false` (2 deterministic errors + safety audit blockers)  | Correction requests sent back to Workhorse                              | `approved: true` (early stop at Round 2 of 3)                                                |
 
 ---
@@ -284,7 +285,7 @@ Copy `.env.example` to `.env` for local overrides (`.env` is gitignored and neve
 
 ### Option A: Deterministic Demo Mode (No Key Required)
 
-Select **Load 150-Guest Hackathon Demo** on the landing page or toggle **Demo Simulation** inside Intake. All four intake checks, the Round 1 deliberate defect injection + rejection, Round 2 self-correction, editing, persistence, and PDF export run locally without API credits.
+Select **Explore a demo (150-guest Hackathon)** on the landing page (then click **Run 3-Agent Planners**), or toggle **Demo Simulation** inside Intake. All four intake checks, the Round 1 deliberate defect injection + rejection, Round 2 self-correction, editing, persistence, and PDF export run locally without API credits.
 
 ### Option B: Bring Your Own Gemini Key (BYOK)
 
@@ -315,7 +316,7 @@ npm test              # 27 unit & mocked integration tests via node:test
 npm run test:e2e      # 13 Playwright user journeys, 320px/390px reflow & Axe WCAG checks
 ```
 
-Automated CI runs on pushes and pull requests to `main` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml) using offline mocked providers (`npm run lint`, `npm run format:check`, `npm run build`, `npm test`, and Chromium `npm run test:e2e`). Live production Gemini API calls, physical microphone dictation, and public Render verification are explicitly tracked separately until executed against live credentials and hosting. See [`docs/TESTING.md`](docs/TESTING.md).
+Automated CI runs on pushes and pull requests to `main` via [`.github/workflows/ci.yml`](.github/workflows/ci.yml) using offline mocked providers (`npm run lint`, `npm run format:check`, `npm run build`, `npm test`, and Chromium `npm run test:e2e`). The public Render instance at [https://try-planorama.onrender.com/](https://try-planorama.onrender.com/) was verified live for `/api/health`, CSP/HSTS security headers, static assets, Demo NDJSON orchestration, manual overrun validation, `localStorage` persistence, and Playbook PDF generation (`0` console/page errors). Live production Gemini BYOK API calls and physical microphone dictation remain pending manual live checks. See [`docs/TESTING.md`](docs/TESTING.md).
 
 ---
 
@@ -351,10 +352,10 @@ Inspect every mapped file and verification status in [`docs/EVALUATION.md`](docs
 
 ## Deployment
 
-Planorama deploys as a single-origin Render Web Service via [`render.yaml`](render.yaml) (Node runtime, `plan: free`, `branch: main`, `HOST=0.0.0.0`, `TRUST_PROXY=true`, health check at `/api/health`).
+**Live deployment:** [https://try-planorama.onrender.com/](https://try-planorama.onrender.com/) (Render Web Service built from [`Dockerfile`](Dockerfile), with health checks at `/api/health` and Render proxy detection enabled via `RENDER=true`). A native Node Render Blueprint is also provided in [`render.yaml`](render.yaml) (`plan: free`, `branch: main`).
 
 - Free Render web services spin down after **15 minutes of inactivity** and take roughly **30–50 seconds** to wake on the next request.
-- See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for Render Blueprint deployment, Docker setup, and proxy notes. Public Render deployment is not claimed active until connected and verified live.
+- See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for Render Web Service / Blueprint setup, Docker instructions, and origin-scoped `localStorage` portability.
 
 ---
 
@@ -362,7 +363,7 @@ Planorama deploys as a single-origin Render Web Service via [`render.yaml`](rend
 
 - **Unverified external estimates:** Budget numbers, guest capacities, and permit reminders are AI/deterministic planning baselines, not live vendor quotes.
 - **Browser origin storage:** Clearing site data removes unsaved local plans unless backed up via **My Events → Export JSON**.
-- **Live external verification pending:** Production Gemini BYOK responses, physical hardware microphone dictation, and live public Render hosting require external credentials/browser hardware/hosting setup beyond offline CI.
+- **Pending manual live checks:** Real-world Gemini API responses with a paid/free BYOK key and physical hardware microphone dictation require interactive user testing beyond offline automated suites.
 
 ---
 

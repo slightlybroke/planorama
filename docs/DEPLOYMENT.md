@@ -16,9 +16,19 @@ flowchart LR
 > [!NOTE]
 > In default Render Blueprint setups, GitHub Actions CI and Render auto-deploys run on pushes to `main` independently unless Render's **Auto-Deploy After CI Checks Pass** option is explicitly enabled in your Render service settings.
 
-## Recommended Platform: Render Web Service
+## Live Deployment & Render Options
 
-[`render.yaml`](../render.yaml) in the repository root is preconfigured for Render Blueprint deployment:
+**Verified live URL:** [https://try-planorama.onrender.com/](https://try-planorama.onrender.com/) (deployed as a Render Docker Web Service using [`Dockerfile`](../Dockerfile), automatically binding `0.0.0.0:$PORT` with Render's `RENDER=true` environment enabling proxy trust and HSTS headers).
+
+### Option A: Render Docker Web Service (Currently Live)
+
+1. In Render Dashboard, create a **Web Service** connected to `slightlybroke/planorama` (`main` branch).
+2. Render auto-detects [`Dockerfile`](../Dockerfile) (`node:22-alpine`, non-root `app` user, zero runtime `npm` packages to install).
+3. Set health check path to `/api/health` and leave `GEMINI_API_KEY` empty for public BYOK + Demo mode.
+
+### Option B: Render Blueprint (`render.yaml`, Native Node)
+
+[`render.yaml`](../render.yaml) in the repository root is preconfigured for Render Blueprint deployment (`runtime: node`):
 
 ```yaml
 services:
@@ -35,7 +45,7 @@ services:
 ### Deploy via Render Blueprint
 
 1. Push the repository to GitHub (`https://github.com/slightlybroke/planorama`, branch `main`).
-2. In the Render Dashboard, choose **New + -> Blueprint** (or **New Web Service**) and connect `slightlybroke/planorama`.
+2. In the Render Dashboard, choose **New + -> Blueprint** and connect `slightlybroke/planorama`.
 3. Render reads [`render.yaml`](../render.yaml), installs zero runtime dependencies cleanly via `npm ci --omit=dev`, runs `npm run build` verification checks, binds `HOST=0.0.0.0` on Render's supplied `$PORT`, and monitors `GET /api/health`.
 4. Leave `GEMINI_API_KEY` empty for public unauthenticated deployments so anonymous traffic uses **BYOK** (keys held in client session memory) or **Demo Simulation** without exposing a shared server billing quota. Set `GEMINI_API_KEY` only in Render's encrypted environment variables if intentionally hosting a managed-key demo or private instance.
 
